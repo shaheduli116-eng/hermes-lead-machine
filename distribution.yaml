@@ -1,0 +1,42 @@
+name: leadmachine
+version: 1.0.0
+description: "6-agent lead generation team for Hermes: hunts creators and businesses on YouTube, Instagram and TikTok, scores them, keeps a Notion CRM, writes personalized DMs for your approval, and runs Day 1 / 3 / 7 follow-ups under a COO agent with daily reports."
+hermes_requires: ">=0.21.0"
+author: "Shahedul Islam"
+license: "MIT"
+
+# Environment variables this agent needs. Fill them in the profile .env
+# (see .env.EXAMPLE). No secrets live in this repo.
+env_requires:
+  - name: NOTION_API_KEY
+    description: "Notion internal integration secret (notion.so/my-integrations). Required: the CRM lives in Notion."
+    required: true
+    default: ""
+  - name: NOTION_DATABASE_ID
+    description: "ID of the Leads database. Leave empty on first run; the COO agent creates the database and tells you the ID."
+    required: false
+    default: ""
+  - name: NOTION_PARENT_PAGE_ID
+    description: "ID of the Notion page the Leads database is created under (share that page with your integration). Only needed once, for setup."
+    required: false
+    default: ""
+  - name: YOUTUBE_API_KEY
+    description: "YouTube Data API v3 key (Google Cloud console). Enables YouTube channel hunting with real subscriber and activity data."
+    required: false
+    default: ""
+  - name: ANTHROPIC_API_KEY
+    description: "LLM provider key, only if config.yaml points at an Anthropic model."
+    required: false
+    default: ""
+  - name: OPENROUTER_API_KEY
+    description: "LLM provider key, only if you switch the model to OpenRouter."
+    required: false
+    default: ""
+
+# Only these paths are replaced on `hermes profile update`.
+# Your .env, memories, sessions and business profile are never touched.
+distribution_owned:
+  - SOUL.md
+  - config.yaml
+  - skills/
+  - cron/

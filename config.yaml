@@ -1,0 +1,27 @@
+# Model defaults for the Lead Machine profile.
+# Settings only, never secrets: API keys live in .env (see .env.EXAMPLE).
+# Change the model any time with `hermes model`. `hermes profile update`
+# keeps your edited config.yaml by default.
+
+model:
+  default: anthropic/claude-opus-5-5
+
+# Toolsets are left at Hermes defaults on purpose. The team needs:
+#   web       - searching public profiles (Lead Hunter)
+#   terminal  - running the Notion CRM and YouTube helper scripts
+#   files     - drafts and run logs
+#   cron      - the daily schedule in cron/jobs.json
+#   subagents - the COO delegates heavy stages to isolated subagents
+# Make sure these stay enabled (`hermes tools`).
+
+skills:
+  config:
+    lead_machine:
+      # Where your business profile lives (copied from the template on first run)
+      business_file: "~/lead-machine/business.md"
+      # Where run logs and daily reports are saved
+      workspace: "~/lead-machine"
+      # How many new leads the hunter should aim for per day
+      daily_lead_target: 20
+      # Days to wait after the second follow-up before closing as "no response"
+      close_after_days: 4

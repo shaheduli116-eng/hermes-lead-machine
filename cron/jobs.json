@@ -1,0 +1,28 @@
+{
+  "jobs": [
+    {
+      "id": "leadmachine-daily-run",
+      "name": "Lead Machine: daily pipeline",
+      "schedule": "0 9 * * *",
+      "skills": ["coo-orchestrator"],
+      "prompt": "Run today's DAILY PIPELINE exactly as the coo-orchestrator skill describes: health check, hunt new leads, qualify them, save to Notion, write DMs for the top leads, and send me the numbered approval list.",
+      "deliver": "telegram"
+    },
+    {
+      "id": "leadmachine-followups",
+      "name": "Lead Machine: follow-up check",
+      "schedule": "0 11 * * *",
+      "skills": ["coo-orchestrator", "followup-tracker"],
+      "prompt": "Run the FOLLOW-UP CHECK from the followup-tracker skill: find every lead due today, draft the Day 3 or Day 7 follow-up, close leads past the last step, and send me the numbered approval list.",
+      "deliver": "telegram"
+    },
+    {
+      "id": "leadmachine-daily-report",
+      "name": "Lead Machine: daily report",
+      "schedule": "0 20 * * *",
+      "skills": ["coo-orchestrator"],
+      "prompt": "Write and send today's DAILY REPORT exactly as the coo-orchestrator skill describes, including problems found and tomorrow's plan.",
+      "deliver": "telegram"
+    }
+  ]
+}
